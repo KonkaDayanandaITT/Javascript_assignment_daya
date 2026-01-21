@@ -1,0 +1,88 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    background-color: cadetblue;
+    display: flex;
+    justify-content: center;
+    padding: 45px;
+}
+
+.main{
+    background-color: rgb(147, 209, 218);
+    width: 450px;
+    padding: 20px;
+    border-radius: 5px
+}
+.main h1{
+    text-align: center;
+}
+
+.Tasks {
+   display: flex;
+   gap: 8px;
+   margin-bottom: 4px;
+   flex-wrap: wrap;
+}
+
+.Tasks input{
+    flex: 1;
+    padding: 8px 12px;
+    font-size: 15px;
+}
+.Tasks input, #searchInput{
+    width: 50px;
+    padding: 1px 10px;
+    font-size: 15px;
+    border-radius: 4px;
+    outline: none;
+}
+.addTask {
+    height: 30px;
+    width: 10;
+    border-radius: 4px;
+}
+
+.filterTab {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.list-con{
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+.list-con li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(0,0,0,0.2);
+    cursor: pointer;
+}
+.list-con li span{
+    flex: 1;
+    font-size: 14px;
+    cursor: pointer;
+    color: #000;
+}
+
+
+.list-con li.checked span{
+    text-decoration: line-through;
+    color: #7a66a8;
+}
+.list-con button{
+    margin-left: 5px;
+    padding: 4px 6px;
+    font-size: 12px;
+    cursor: pointer;
+}

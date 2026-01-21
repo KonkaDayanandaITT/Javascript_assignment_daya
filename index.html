@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main">
+       <h1>Todo-List</h1> 
+       <div class="Tasks">
+        <input type="text" placeholder="Enter something here" id="taskInput">
+        <span class="addButton">
+            <button class="addTask" onclick="addTask()">Add</button>
+        </span>
+        <input type="text" id = "searchInput" placeholder="search" >
+        <span class = "filterTab">
+            <label  for="selectingTodo">Filter:</label>
+            <select name="selectingTodo" id="selectingTodo" autocomplete="off">
+                <option value="all">Show all</option>
+                <option value="completed">Completed</option>
+                <option value="pending">Pending</option>
+            </select>
+            
+        </span>
+       </div>
+       <div class="lists">
+        <ul class="list-con" id = "todoList">
+           
+        </ul>
+       </div>
+       </div>
+    <script src="script.js"></script>
+</body>
+</html>
