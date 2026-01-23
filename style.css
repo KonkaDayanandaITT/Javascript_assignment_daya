@@ -54,13 +54,13 @@ body{
     gap: 5px;
 }
 
-.list-con{
+.list-container{
     list-style: none;
     padding: 0;
     margin-top: 15px;
 }
 
-.list-con li {
+.list-container li {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -68,7 +68,7 @@ body{
     border-bottom: 1px solid rgba(0,0,0,0.2);
     cursor: pointer;
 }
-.list-con li span{
+.list-container li span{
     flex: 1;
     font-size: 14px;
     cursor: pointer;
@@ -76,11 +76,12 @@ body{
 }
 
 
-.list-con li.checked span{
-    text-decoration: line-through;
-    color: #7a66a8;
+.list-container li.checked span {
+  text-decoration: line-through;
+  color: #6138a3;
 }
-.list-con button{
+
+.list-container button{
     margin-left: 5px;
     padding: 4px 6px;
     font-size: 12px;

@@ -1,18 +1,19 @@
 const input = document.querySelector("#taskInput")
-const listCon = document.querySelector(".list-con")
+const listCon = document.querySelector(".list-container")
 const searchInput = document.querySelector("#searchInput");
 const filterSelect = document.querySelector("#selectingTodo")
 const todoList = document.getElementById("todoList")
+const deleteTodos = document.getElementById("#deleteAll")
 
 let list = [];
 let searchText =""
 
-const hs = debounce ((e) => {
+const handleSearching = debounce ((e) => {
     searchText = e.target.value.toLowerCase();
     render(filterSelect.value);
 },300);
 
-searchInput.addEventListener("input",hs);
+searchInput.addEventListener("input",handleSearching);
 
 const savedList = JSON.parse(localStorage.getItem("list"));
 
@@ -61,13 +62,13 @@ function render(filter = "all"){
     filterList.forEach(todo =>{
         const li = document.createElement("li")
 
-        const ts = document.createElement("span");
-        ts.innerText = todo.text;
+        const textSpan = document.createElement("span");
+        textSpan.innerText = todo.text;
 
         if(todo.completed){
             li.classList.add("checked");
         }
-        ts.addEventListener("click", () => {
+        textSpan.addEventListener("click", () => {
             toggle(todo.id)
         });
 
@@ -87,7 +88,7 @@ function render(filter = "all"){
             deleteTodo(todo.id)
         });
 
-        li.appendChild(ts)
+        li.appendChild(textSpan)
         li.appendChild(editBtn);
         li.appendChild(deleteBtn);
         listCon.appendChild(li);
@@ -96,14 +97,14 @@ function render(filter = "all"){
 
 
 function toggle(id){
-    list = list.map(todo =>{
-        if(todo.id === id){
-           todo.completed = !todo.completed;
-        }
-        
-        return todo;
-    });
 
+      const  updatedList = list.map(todo =>
+        todo.id === id
+            ? { ...todo, completed: !todo.completed }
+            : todo
+    );
+
+    list = updatedList;
     saveList();
     render(filterSelect.value);
 }
@@ -159,3 +160,6 @@ function debounce (fn,delay){
     };
 }
 
+function deleteAll(){
+    list = list.map
+}

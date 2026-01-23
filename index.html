@@ -9,11 +9,14 @@
 <body>
     <div class="main">
        <h1>Todo-List</h1> 
+
        <div class="Tasks">
         <input type="text" placeholder="Enter something here" id="taskInput">
         <span class="addButton">
             <button class="addTask" onclick="addTask()">Add</button>
         </span>
+
+
         <input type="text" id = "searchInput" placeholder="search" >
         <span class = "filterTab">
             <label  for="selectingTodo">Filter:</label>
@@ -21,13 +24,11 @@
                 <option value="all">Show all</option>
                 <option value="completed">Completed</option>
                 <option value="pending">Pending</option>
-            </select>
-            
+            </select>   
         </span>
        </div>
        <div class="lists">
-        <ul class="list-con" id = "todoList">
-           
+        <ul class="list-container" id = "todoList">
         </ul>
        </div>
        </div>
